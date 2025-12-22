@@ -1,7 +1,7 @@
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
-const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
+const express = require("express");
 const admin = require("firebase-admin");
 
 const app = express();
@@ -115,7 +115,7 @@ async function run() {
 
     app.post("/requests", verifyFBToken, async (req, res) => {
       const data = req.body;
-      data.donationStatus = "Pending"; // Initial status
+      data.donationStatus = "Pending"; 
       data.createdAt = new Date();
       const result = await requestsCollections.insertOne(data);
       res.send(result);
@@ -293,7 +293,7 @@ async function run() {
       }
     });
 
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("MongoDB connected successfully!");
   } finally {
   }
@@ -303,7 +303,6 @@ run().catch(console.dir);
 app.get("/", (req, res) => {
   res.send("Bludly Server is running");
 });
-
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
